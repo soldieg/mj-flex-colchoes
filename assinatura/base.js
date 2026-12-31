@@ -80,6 +80,13 @@ let cliques = {}
 try {
   cliques = JSON.parse(localStorage.cliquesMJ || '{}')
 } catch {}
+function icone(caminho) {
+  return `<svg class="icone" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${caminho}"/></svg>`
+}
+const lua = icone('M21 13.4A9 9 0 0 1 10.6 3 9.1 9.1 0 1 0 21 13.4Z')
+const sol = icone(
+  'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+)
 const nav = [
   ['11', 'Início'],
   ['colecoes', 'Coleções'],
@@ -90,7 +97,7 @@ $('header').innerHTML =
   `<div class="wrap top"><a href="11.html" class="logo"><img src="../fotos/3.png" alt="MJ Flex Colchões · Início"></a><nav>${nav.map(([href, label]) => `<a href="${href}.html" ${href === pagina || (pagina === 'colchao' && href === 'colecoes') ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav><button id="tema"></button></div>`
 function tema() {
   const escuro = document.documentElement.dataset.tema === 'escuro'
-  $('#tema').innerHTML = escuro ? '☀ <span>Modo claro</span>' : '☾ <span>Modo escuro</span>'
+  $('#tema').innerHTML = escuro ? sol + '<span>Modo claro</span>' : lua + '<span>Modo escuro</span>'
   $('#tema').setAttribute('aria-label', escuro ? 'Ativar modo claro' : 'Ativar modo escuro')
 }
 tema()

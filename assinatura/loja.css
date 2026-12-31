@@ -182,6 +182,11 @@ nav {
   gap: clamp(22px, 3vw, 52px);
   font-size: 16px;
 }
+.icone {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
 nav a {
   padding: 10px 0;
   border-bottom: 2px solid transparent;
@@ -228,10 +233,21 @@ footer a:not(.logo) img {
   width: 22px;
 }
 .hero {
+  isolation: isolate;
   background:
-    radial-gradient(ellipse at 72% 80%, #294961 0, transparent 56%), linear-gradient(115deg, #092235, #0c2a43);
+    radial-gradient(ellipse 25% 63% at 75% 43%, #ffffffcd 0%, transparent 100%),
+    linear-gradient(
+      103deg,
+      #092235 8%,
+      #10314a 32%,
+      #24445e 43%,
+      #698399 52%,
+      #c0cfd9 61%,
+      #f1f5f7 74%,
+      #fff 92%
+    );
   overflow: hidden;
-  border-top: 1px solid #ffffff1c;
+  box-shadow: inset 0 1px #ffffff18;
 }
 .banner {
   display: grid;
@@ -262,47 +278,25 @@ footer small {
 }
 .show {
   min-width: 0;
-  position: relative;
-  margin: 0 2% 0 4%;
-}
-.arch {
-  background: linear-gradient(155deg, #fcf9ef, #ebdfcd);
-  position: relative;
-  border-radius: 50% 50% 7px 7px/62% 62% 7px 7px;
-  isolation: isolate;
-  aspect-ratio: 1.34;
-}
-.arch:before,
-.arch:after {
-  position: absolute;
-  content: '';
-  inset: -11px -11px 0;
-  border: 1px solid #edc7859c;
-  border-bottom: none;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.arch:after {
-  inset: -24px -24px 0;
-  border-color: #d9c39d36;
 }
 #slide {
-  border-radius: inherit;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  padding-top: 6%;
   place-items: center;
-  position: absolute;
-  inset: 0;
+  aspect-ratio: 1.44;
   mix-blend-mode: multiply;
-  overflow: hidden;
 }
 #slide img {
-  width: 92%;
+  width: auto;
+  justify-self: center;
   min-height: 0;
   height: 100%;
   object-fit: contain;
-  mask-image: linear-gradient(black 76%, transparent 99%);
+  mask-image:
+    linear-gradient(black 79%, transparent 98%),
+    linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-composite: intersect;
+  filter: contrast(1.025) brightness(1.013);
   animation: present 0.55s ease-out;
 }
 @keyframes present {
@@ -317,26 +311,55 @@ footer small {
   }
 }
 .slidebar {
-  margin-top: 18px;
-  justify-content: center;
-  gap: 10px;
+  color: var(--navy);
+  padding: 9px 3% 10px 5%;
+  min-height: 65px;
+  gap: 0;
+  position: relative;
+}
+.slidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0 5% auto;
+  height: 1px;
+  background: linear-gradient(90deg, #72512d66, #ab855752, #72512d33);
 }
 .slidebar button {
-  width: 40px;
-  height: 40px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
   border-radius: 50%;
-  border-color: #ffffff70;
-  font-size: 20px;
   padding: 0;
 }
-#pausa {
-  font-size: 14px;
+.slidebar button:hover {
+  background: #97632917;
+  opacity: 1;
+}
+#pausa svg {
+  width: 38px;
+}
+#pausa.parado .pause,
+#pausa:not(.parado) .play {
+  display: none;
 }
 #nome {
-  font-weight: bold;
-  font-size: 17px;
-  text-align: center;
-  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font:
+    400 clamp(21px, 2vw, 30px) / 1.06 News,
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+#nome .icone {
+  color: #875824;
+  width: 16px;
 }
 .page,
 .block {
@@ -770,6 +793,11 @@ th:first-child {
   #tema {
     font-size: 18px;
   }
+  .hero {
+    background:
+      radial-gradient(ellipse 65% 27% at 49% 71%, #ffffffeb, transparent),
+      linear-gradient(169deg, #092235 9%, #12354e 38%, #365770 49%, #9eb3c2 60%, #eef3f6 74%, #fff 91%);
+  }
   .banner {
     grid-template-columns: 1fr;
     gap: 42px;
@@ -786,18 +814,14 @@ th:first-child {
     font-size: 11px;
   }
   .show {
-    width: min(92%, 460px);
+    width: min(100%, 460px);
     margin: auto;
   }
-  .arch {
+  #slide {
     aspect-ratio: 1.55;
   }
   #nome {
-    font-size: 15px;
-  }
-  .slidebar button {
-    width: 34px;
-    height: 34px;
+    font-size: 21px;
   }
   .block,
   .page {
@@ -928,7 +952,12 @@ th:first-child {
     grid-template-columns: 36% minmax(0, 1fr);
   }
   .slidebar {
-    gap: 6px;
+    padding: 6px 1% 6px 4%;
+    min-height: 62px;
+  }
+  #nome {
+    font-size: 19px;
+    gap: 3px;
   }
   .fields,
   .finder {
@@ -939,5 +968,10 @@ th:first-child {
   }
   .prices {
     font-size: 13px;
+  }
+}
+@media (max-width: 355px) {
+  .slidebar {
+    min-height: 74px;
   }
 }
