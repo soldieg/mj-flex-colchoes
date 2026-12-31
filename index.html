@@ -105,7 +105,7 @@
   <header><img src="fotos/3.png" alt="MJ Flex Colchões" /><span>Estudo de site</span></header>
   <main>
     <small>Galeria de propostas</small>
-    <h1>Dez caminhos para a <i>MJ Flex.</i></h1>
+    <h1>Onze caminhos para a <i>MJ Flex.</i></h1>
     <p>
       Explore cada loja ou vá direto à ficha de exemplo. Marque sua preferida. A escolha fica salva apenas
       neste navegador.
@@ -114,6 +114,7 @@
       <button aria-pressed="true">Início das lojas</button
       ><button aria-pressed="false">Fichas de produto</button>
     </div>
+    <a href="sites/11.html" class="btn" style="margin: 0 0 12px">Conhecer a proposta 11 ↗</a>
     <a id="pick"></a>
     <div class="grid"></div>
   </main>
@@ -129,7 +130,7 @@
       .map(([titulo, desc], j) => {
         const num = numero(j + 1),
           url = 'sites/' + num + '.html'
-        return `<div class="option"><a href="${url}"><img src="previews/${num}.jpg" alt="Abrir proposta ${num}, ${titulo}"></a><div class="info"><h3><i>${num}</i> ${titulo}</h3><p>${desc}</p><div class="action"><a href="${url}">Loja ↗</a><a href="sites/produto.html?v=${j + 1}&id=${propostas[j][2]}&t=1">Produto ↗</a><button>♡ Escolher</button></div></div></div>`
+        return `<div class="option"><a href="${url}"><img src="previews/${num}.jpg" alt="Abrir proposta ${num}, ${titulo}"></a><div class="info"><h3><i>${num}</i> ${titulo}</h3><p>${desc}</p><div class="action"><a href="${url}">Loja ↗</a><a href="${j === 10 ? 'sites/colchao.html?id=2&t=1' : 'sites/produto.html?v=' + (j + 1) + '&id=' + propostas[j][2] + '&t=1'}">Produto ↗</a><button>♡ Escolher</button></div></div></div>`
       })
       .join('')
     let choice = 0

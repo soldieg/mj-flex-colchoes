@@ -33,5 +33,10 @@ const propostas = [
     'Monte seu pedido em três passos e confira a mensagem antes de conversar com a equipe.',
     16,
   ],
+  [
+    'Assinatura 11',
+    'Loja completa com busca por medidas e orçamento, guia de biotipo e atendimento por unidade.',
+    2,
+  ],
 ]
 const numero = (n) => String(n).padStart(2, '0')

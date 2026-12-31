@@ -132,7 +132,7 @@ const lojas = mj.lojas
   .join('')
 function shell(content) {
   const base = atual ? home() : ''
-  document.body.innerHTML = `<header><a href="${atual ? base : '../index.html'}"><img src="../fotos/3.png" alt="MJ Flex"></a><nav><a href="${base}#catalogo">Colchões</a><a href="${base}#guia">Guia do sono</a><a href="${base}#lojas">Lojas</a></nav><a href="${atual ? '#pedido' : wa()}">${atual ? 'Tamanho' : 'WhatsApp'} ↗</a></header><main>${content}</main><footer><a href="${wa()}">(11) 96370-0634</a><a href="${mj.instagram}">@mjflex.colchao</a><a href="../catalogos/MJ_Flex_Catalogo_Celular.pdf">PDF celular ↓</a><a href="../catalogos/MJ_Flex_Catalogo_A4.pdf">PDF A4 ↓</a></footer>${atual ? '' : `<div class="back"><a href="../index.html">← Galeria</a> ${numero(n)} / 10 <a href="${numero((n % 10) + 1)}.html">Próxima →</a></div>`}`
+  document.body.innerHTML = `<header><a href="${atual ? base : '../index.html'}"><img src="../fotos/3.png" alt="MJ Flex"></a><nav><a href="${base}#catalogo">Colchões</a><a href="${base}#guia">Guia do sono</a><a href="${base}#lojas">Lojas</a></nav><a href="${atual ? '#pedido' : wa()}">${atual ? 'Tamanho' : 'WhatsApp'} ↗</a></header><main>${content}</main><footer><a href="${wa()}">(11) 96370-0634</a><a href="${mj.instagram}">@mjflex.colchao</a><a href="../catalogos/MJ_Flex_Catalogo_Celular.pdf">PDF celular ↓</a><a href="../catalogos/MJ_Flex_Catalogo_A4.pdf">PDF A4 ↓</a></footer>${atual ? '' : `<div class="back"><a href="../index.html">← Galeria</a> ${numero(n)} / 11 <a href="${numero((n % 11) + 1)}.html">Próxima →</a></div>`}`
   const nav = document.querySelector('.back')
   if (nav) document.body.prepend(nav)
 }

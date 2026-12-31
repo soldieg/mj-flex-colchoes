@@ -161,7 +161,7 @@ else {
   const compra = `<div class="checkout"><div><b id="resumo"></b><span>Ao tocar no botão, você vai para o WhatsApp. Um atendente finaliza a compra com você.</span></div><a id="comprar" href="${wa()}">Comprar pelo WhatsApp ↗</a></div>`
   const volta = () => home() + '#catalogo'
   shell(
-    `<div class="crumb"><a id="voltar" href="${volta()}">← ${propostas[n - 1][0]}</a><a href="../index.html">Ver as 10 propostas</a></div><section class="produto">${versoes[n - 1]()}</section>${compra}`,
+    `<div class="crumb"><a id="voltar" href="${volta()}">← ${propostas[n - 1][0]}</a><a href="../index.html">Ver as 11 propostas</a></div><section class="produto">${versoes[n - 1]()}</section>${compra}`,
   )
   function atualizar() {
     document.querySelector('#voltar').href = volta()
