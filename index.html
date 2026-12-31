@@ -1,37 +1,170 @@
 <!doctype html>
 <html lang="pt-BR">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>MJ Flex • Galeria de propostas</title>
-<link rel="stylesheet" href="estilo.css">
-<style>
-body{background:#f8f6f1}header span{color:#efc486;letter-spacing:.15em;font-size:12px;text-transform:uppercase}main{padding:60px var(--pad)}h1{font-size:clamp(42px,5vw,78px)}p{max-width:67ch}.grid{grid-template-columns:1fr 1fr;gap:32px}.option{background:white;border:1px solid #dedbd4;border-radius:12px;overflow:hidden}.option img{width:100%;aspect-ratio:134/78}.info{padding:24px}.info h3{margin:0;display:flex;gap:14px;font-size:clamp(26px,2.6vw,39px)}.info p{margin:12px 0 20px}.action{display:flex;align-items:center;justify-content:space-between;gap:6px}.action a{font-weight:bold;color:#8b4b1a}button{font-size:14px}#pick{font-weight:bold;margin-top:24px;display:block}#pick:empty{display:none}.option:has([aria-pressed=true]){outline:3px solid #b0783b}.option>a:hover{opacity:1}.option:hover{box-shadow:0 8px 30px #13243512}
-@media(max-width:740px){.grid{grid-template-columns:100%;gap:20px}.info{padding:18px}main{padding-top:26px}header span{font-size:10px}.action{font-size:14px}.action button{padding:10px 12px}}
-</style>
-<header><img src="fotos/3.png" alt="MJ Flex Colchões"><span>Estudo de site</span></header>
-<main><small>Galeria de propostas</small><h1>Dez caminhos para a <i>MJ Flex.</i></h1>
-<p>Abra cada proposta e explore a loja. Marque a sua preferida e me diga o número. A escolha fica salva apenas neste navegador.</p>
-<a id="pick"></a><div class="grid"></div></main>
-<footer><a href="catalogos/MJ_Flex_Catalogo_A4.pdf">Catálogo A4 ↓</a><a href="catalogos/MJ_Flex_Catalogo_Celular.pdf">Catálogo celular ↓</a><a href="https://github.com/soldieg/mj-flex-colchoes">Arquivos no GitHub ↗</a></footer>
-<script src="propostas.js"></script>
-<script>
-const pick=document.querySelector('#pick')
-document.querySelector('.grid').innerHTML=propostas.map(([titulo,desc],j)=>{
- const num=numero(j+1),url='sites/'+num+'.html'
- return `<div class="option"><a href="${url}"><img src="previews/${num}.jpg" alt="Abrir proposta ${num}, ${titulo}"></a><div class="info"><h3><i>${num}</i> ${titulo}</h3><p>${desc}</p><div class="action"><a href="${url}">Explorar ↗</a><button>♡ Escolher</button></div></div></div>`
-}).join('')
-let choice=0
-try{choice=Number(localStorage.mjFlex)||0}catch{}
-function update(){
- pick.textContent=choice?'★ Minha escolha · '+numero(choice)+' · '+propostas[choice-1][0]+' ↗':''
- pick.href='sites/'+numero(choice)+'.html'
- document.querySelectorAll('button').forEach((btn,i)=>{
- const selected=i+1===choice
- btn.textContent=selected?'★ Escolhida':'☆ Escolher'
- btn.setAttribute('aria-pressed',selected)
- btn.onclick=()=>{choice=selected?0:i+1;try{localStorage.mjFlex=choice}catch{}update()}
- })
-}
-update()
-</script></html>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>MJ Flex • Galeria de propostas</title>
+  <link rel="stylesheet" href="estilo.css" />
+  <style>
+    body {
+      background: #f8f6f1;
+    }
+    header span {
+      color: #efc486;
+      letter-spacing: 0.15em;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    main {
+      padding: 60px var(--pad);
+    }
+    h1 {
+      font-size: clamp(42px, 5vw, 78px);
+    }
+    p {
+      max-width: 67ch;
+    }
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .option {
+      background: white;
+      border: 1px solid #dedbd4;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .option img {
+      width: 100%;
+      aspect-ratio: 134/78;
+    }
+    .info {
+      padding: 24px;
+    }
+    .info h3 {
+      margin: 0;
+      display: flex;
+      gap: 14px;
+      font-size: clamp(26px, 2.6vw, 39px);
+    }
+    .info p {
+      margin: 12px 0 20px;
+    }
+    .action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .action a {
+      font-weight: bold;
+      color: #8b4b1a;
+    }
+    button {
+      font-size: 14px;
+    }
+    #pick {
+      font-weight: bold;
+      margin-top: 24px;
+      display: block;
+    }
+    #pick:empty {
+      display: none;
+    }
+    .option:has([aria-pressed='true']) {
+      outline: 3px solid #b0783b;
+    }
+    .option > a:hover {
+      opacity: 1;
+    }
+    .option:hover {
+      box-shadow: 0 8px 30px #13243512;
+    }
+    @media (max-width: 740px) {
+      .grid {
+        grid-template-columns: 100%;
+        gap: 20px;
+      }
+      .info {
+        padding: 18px;
+      }
+      main {
+        padding-top: 26px;
+      }
+      header span {
+        font-size: 10px;
+      }
+      .action {
+        font-size: 14px;
+      }
+      .action button {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+  <header><img src="fotos/3.png" alt="MJ Flex Colchões" /><span>Estudo de site</span></header>
+  <main>
+    <small>Galeria de propostas</small>
+    <h1>Dez caminhos para a <i>MJ Flex.</i></h1>
+    <p>
+      Explore cada loja ou vá direto à ficha de exemplo. Marque sua preferida. A escolha fica salva apenas
+      neste navegador.
+    </p>
+    <div class="tabs" id="modos">
+      <button aria-pressed="true">Início das lojas</button
+      ><button aria-pressed="false">Fichas de produto</button>
+    </div>
+    <a id="pick"></a>
+    <div class="grid"></div>
+  </main>
+  <footer>
+    <a href="catalogos/MJ_Flex_Catalogo_A4.pdf">Catálogo A4 ↓</a
+    ><a href="catalogos/MJ_Flex_Catalogo_Celular.pdf">Catálogo celular ↓</a
+    ><a href="https://github.com/soldieg/mj-flex-colchoes">Arquivos no GitHub ↗</a>
+  </footer>
+  <script src="propostas.js"></script>
+  <script>
+    const pick = document.querySelector('#pick')
+    document.querySelector('.grid').innerHTML = propostas
+      .map(([titulo, desc], j) => {
+        const num = numero(j + 1),
+          url = 'sites/' + num + '.html'
+        return `<div class="option"><a href="${url}"><img src="previews/${num}.jpg" alt="Abrir proposta ${num}, ${titulo}"></a><div class="info"><h3><i>${num}</i> ${titulo}</h3><p>${desc}</p><div class="action"><a href="${url}">Loja ↗</a><a href="sites/produto.html?v=${j + 1}&id=${propostas[j][2]}&t=1">Produto ↗</a><button>♡ Escolher</button></div></div></div>`
+      })
+      .join('')
+    let choice = 0
+    try {
+      choice = Number(localStorage.mjFlex) || 0
+    } catch {}
+    function update() {
+      pick.textContent = choice
+        ? '★ Minha escolha · ' + numero(choice) + ' · ' + propostas[choice - 1][0] + ' ↗'
+        : ''
+      pick.href = 'sites/' + numero(choice) + '.html'
+      document.querySelectorAll('.option button').forEach((btn, i) => {
+        const selected = i + 1 === choice
+        btn.textContent = selected ? '★ Escolhida' : '☆ Escolher'
+        btn.setAttribute('aria-pressed', selected)
+        btn.onclick = () => {
+          choice = selected ? 0 : i + 1
+          try {
+            localStorage.mjFlex = choice
+          } catch {}
+          update()
+        }
+      })
+    }
+    update()
+    function modo(produto) {
+      document
+        .querySelectorAll('#modos button')
+        .forEach((b, i) => b.setAttribute('aria-pressed', i === produto))
+      document.querySelectorAll('.option').forEach((el, i) => {
+        const img = el.querySelector('img')
+        img.src = 'previews/' + (produto ? 'produto-' : '') + numero(i + 1) + '.jpg'
+        img.parentNode.href = el.querySelectorAll('.action a')[produto].href
+      })
+    }
+    document.querySelectorAll('#modos button').forEach((b, i) => (b.onclick = () => modo(i)))
+  </script>
+</html>
